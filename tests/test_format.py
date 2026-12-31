@@ -138,12 +138,16 @@ def test_email_long_input_is_rejected_quickly(format_, value):
 
 
 exc = JsonSchemaValueException('data must be hostname', value='{data}', name='data', definition='{definition}', rule='format')
+hostname_253 = 'a' * 63 + '.' + 'b' * 63 + '.' + 'c' * 63 + '.' + 'd' * 61
+hostname_254 = 'a' * 63 + '.' + 'b' * 63 + '.' + 'c' * 63 + '.' + 'd' * 62
 @pytest.mark.parametrize('value, expected', [
     ('', exc),
     ('LDhsjf878&d', exc),
     ('bla.bla-', exc),
     ('example.example.com-', exc),
     ('example.example.com\n', exc),
+    (hostname_253, hostname_253),
+    (hostname_254, exc),
     ('localhost', 'localhost'),
     ('example.com', 'example.com'),
     ('example.de', 'example.de'),
